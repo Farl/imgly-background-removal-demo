@@ -1,0 +1,47 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imgly Background Removal Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "@imgly/background-removal": "https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.6.0/+esm"
+        }
+      }
+    </script>
+</head>
+<body>
+    <h1>Imgly Background Removal Demo</h1>
+
+    <div class="container">
+        <div class="input-section">
+            <label for="imageUpload">Choose an image:</label>
+            <input type="file" id="imageUpload" accept="image/*">
+            <button id="removeBackgroundBtn" disabled>Remove Background</button>
+             <div id="status">Select an image file.</div>
+             <div id="progressBarContainer" style="display: none;">
+                <div id="progressBarFill"></div>
+                <span id="progressBarText">0%</span>
+             </div>
+        </div>
+
+        <div class="image-display">
+            <div class="image-container">
+                <h2>Original Image</h2>
+                <img id="originalImage" src="#" alt="Original image" style="display: none;">
+                 <p id="originalPlaceholder">No image selected</p>
+            </div>
+            <div class="image-container checkerboard-bg">
+                <h2>Background Removed</h2>
+                <canvas id="resultCanvas"></canvas>
+                 <p id="resultPlaceholder">Result will appear here</p>
+                 <button id="downloadResultBtn" style="display: none; margin-top: 15px;">Download Result</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
